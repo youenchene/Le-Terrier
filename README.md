@@ -27,9 +27,9 @@ Catch blue rabbits by moving the white crosshair over them as you descend into t
 
 ## Scoring and progression
 
-The countdown starts at **2:40** with one rabbit. Each catch starts at 9 points and loses one point every half-second, down to a minimum of 1. Only the rabbit you catch moves to a new spot, and the next catch resets to 9 points.
+Catch as many blue rabbits as you can before time runs out. The faster you catch each one, the more points you earn.
 
-At **2:00**, **1:20** and **0:40**, the tunnel changes and another rabbit appears. At **0:00**, JBAM takes over for 15 seconds. The music continues on the results screen. The console keeps your high score between rounds until you turn it off.
+More rabbits appear as you descend. Aim for the closest one, then move straight to the next. Play again to beat your high score!
 
 ## Building and testing
 
