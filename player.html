@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="fr">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Le Terrier — Plongée</title>
+<style>
+*{box-sizing:border-box}
+body{background:#f6f3e8;color:#182135;font:16px system-ui,sans-serif;margin:0}
+main{max-width:690px;margin:auto;padding:20px 14px}
+header,.row,.controls,footer,label{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+h1{font-size:clamp(34px,6vw,50px);letter-spacing:-.06em;line-height:1;margin:4px 0}
+small{font:bold 12px monospace;letter-spacing:.08em;text-transform:uppercase}
+header small,a{color:#353ad4}
+section{padding:15px;margin:17px 0 22px;background:#242d44;color:white;border-radius:20px;box-shadow:4px 5px #182135}
+button,select{border:0;border-radius:10px;font:inherit;font-weight:700;color:#182135;padding:10px;cursor:pointer;background:#e6ebff}
+select{border:2px solid #182135;background:white}
+button{flex:auto}button:active{transform:translateY(2px)}button:disabled{opacity:.6}
+#play{background:#ffdf53}#status{color:#9df0c0}
+canvas{display:block;width:100%;aspect-ratio:4/3;background:#000;image-rendering:pixelated;border-radius:10px}
+.monitor{position:relative;margin:12px 0}
+.paused{position:absolute;inset:0;background:#0009;display:grid;place-items:center;pointer-events:none}
+[hidden]{display:none!important}
+footer,p{font-size:14px;line-height:1.5}p{color:#535d70}
+input{width:95px;accent-color:#393de4}
+.pad{display:none;grid-template-columns:repeat(3,56px);justify-content:center;gap:5px;margin-top:12px;touch-action:none;user-select:none}
+.pad button{padding:14px;touch-action:none}.pad button:first-child{grid-column:2}.pad button:nth-child(2){grid-column:1}
+@media(any-pointer:coarse){.pad{display:grid}}
+</style>
+<main>
+ <header>
+  <div><small>Atari 2600 / Plongée</small><h1>Le Terrier</h1></div>
+  <select id="tv" aria-label="Standard vidéo"><option>SECAM</option><option>PAL</option><option>NTSC</option></select>
+ </header>
+ <section>
+  <div class="row"><small id="status">● Prêt</small><small id="cart"></small></div>
+  <div class="monitor"><canvas id="screen" aria-label="Écran Atari 2600"></canvas><div class="paused" hidden>Jeu en pause</div></div>
+  <div class="controls"><button id="play">▶ Jouer</button><button id="boss">Finale JBAM</button><button id="pause">Pause</button></div>
+  <div class="pad"><button data-dir="Up">▲</button><button data-dir="Left">◀</button><button data-dir="Down">▼</button><button data-dir="Right">▶</button></div>
+ </section>
+ <footer><label>Son <input id="volume" type="range" min="0" max="1" value=".6" step=".01"></label><a id="download">Télécharger la ROM</a></footer>
+ <p>Attrape les lapins bleus avec les flèches ou une manette. Espace pour démarrer, P pour la pause. La chasse dure 4 × 40 secondes, puis JBAM apparaît pendant 15 secondes.</p>
+ <small>Émulation 6502.ts · F4 · 32 Kio</small>
+</main>
+<!-- LICENSES -->
+<script>const assets = /*DATA*/;</script>
+<script>/*BUNDLE*/</script>
+</html>

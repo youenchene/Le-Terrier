@@ -1,0 +1,11 @@
+build/
+stella.zip
+stella_libretro.dylib
+captures/
+.komla-files/
+.DS_Store
+__pycache__/
+Le-Terrier-ROMs/
+Le-Terrier-ROMs.zip
+Le-Terrier.html
+Le-Terrier.zip
