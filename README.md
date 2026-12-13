@@ -4,6 +4,14 @@
 
 Catch blue rabbits by moving the white crosshair over them as you descend into the burrow. It’s quite easy with a joystick. The Joyboard makes it harder: you shift your weight to aim, then regain your balance to stop the crosshair on the rabbit.
 
+| Title screen | Level 1 · One rabbit | Level 2 · Two rabbits |
+|:---:|:---:|:---:|
+| ![Le Terrier title with a blue rabbit](docs/screenshots/title.png) | ![A blue rabbit beside the crosshair in a tunnel of orange rings](docs/screenshots/rings.png) | ![Two rabbits in a blue rectangular tunnel](docs/screenshots/passage.png) |
+| **Level 3 · Three rabbits** | **Level 4 · Four rabbits** | **JBAM finale** |
+| ![Three rabbits in a purple spiral](docs/screenshots/spiral.png) | ![Four rabbits among green diamonds](docs/screenshots/diamonds.png) | ![JBAM shouting “Touches pas à mes lapins !”](docs/screenshots/jbam.png) |
+
+*Captured in Stella using the PAL ROM.*
+
 ## How to play
 
 [Download all three ROMs](https://github.com/youenchene/Le-Terrier/releases/latest/download/Le-Terrier-ROMs.zip) or choose the one that matches your console. Each ROM uses the 32 KiB F4 cartridge format.
@@ -16,7 +24,6 @@ Catch blue rabbits by moving the white crosshair over them as you descend into t
 
 - **Atari 2600:** Plug the Joyboard or joystick into the left port. Press RESET on the console or Fire on the joystick to start.
 - **Stella:** Press F2 or Space to start.
-- **Browser:** Download [Le-Terrier.html](https://github.com/youenchene/Le-Terrier/releases/latest/download/Le-Terrier.html) and open it offline. Use the arrow keys or a gamepad.
 
 ## Scoring and progression
 
