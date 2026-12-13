@@ -1,52 +1,46 @@
 # Le Terrier
 
-**Le Terrier** est une expérience de jeu pour l’Atari 2600 et le Joyboard, la planche d’équilibre fabriquée par Amiga. Le jeu a été réalisé avec **GPT-6.3 Astra**.
+**Le Terrier** is an experiment for the Atari 2600 and the Joyboard, a balance board made by Amiga. The game was built with **GPT-6.3 Astra**.
 
-Le but : attraper les lapins bleus en déplaçant un viseur blanc dans le terrier. C’est assez facile avec un joystick. Avec le Joyboard, c’est plus difficile : il faut déplacer son poids pour viser, puis retrouver l’équilibre pour s’arrêter sur le lapin.
+Catch blue rabbits by moving the white crosshair over them as you descend into the burrow. It’s quite easy with a joystick. The Joyboard makes it harder: you shift your weight to aim, then regain your balance to stop the crosshair on the rabbit.
 
-## Jouer
+## How to play
 
-[Télécharger les trois ROMs](https://github.com/youenchene/Le-Terrier/releases/latest/download/Le-Terrier-ROMs.zip) ou choisir celle qui correspond à la console. Chaque ROM utilise une cartouche F4 de 32 Kio.
+[Download all three ROMs](https://github.com/youenchene/Le-Terrier/releases/latest/download/Le-Terrier-ROMs.zip) or choose the one that matches your console. Each ROM uses the 32 KiB F4 cartridge format.
 
-| Standard | ROM | Fréquence |
+| TV standard | ROM | Refresh rate |
 |---|---|---|
 | SECAM | [Le-Terrier-SECAM.bin](https://github.com/youenchene/Le-Terrier/releases/latest/download/Le-Terrier-SECAM.bin) | 50 Hz |
 | PAL | [Le-Terrier-PAL.bin](https://github.com/youenchene/Le-Terrier/releases/latest/download/Le-Terrier-PAL.bin) | 50 Hz |
 | NTSC | [Le-Terrier-NTSC.bin](https://github.com/youenchene/Le-Terrier/releases/latest/download/Le-Terrier-NTSC.bin) | 60 Hz |
 
-Brancher le Joyboard au port gauche et démarrer avec RESET ou le bouton de tir d’un
-joystick. Dans Stella, utiliser F2 ou Espace. Le fichier [Le-Terrier.html](https://github.com/youenchene/Le-Terrier/releases/latest/download/Le-Terrier.html)
-permet aussi de jouer hors ligne avec les flèches ou une manette.
+- **Atari 2600:** Plug the Joyboard or joystick into the left port. Press RESET on the console or Fire on the joystick to start.
+- **Stella:** Press F2 or Space to start.
+- **Browser:** Download [Le-Terrier.html](https://github.com/youenchene/Le-Terrier/releases/latest/download/Le-Terrier.html) and open it offline. Use the arrow keys or a gamepad.
 
-## Déroulement d’une partie
+## Scoring and progression
 
-- À 2:40 au compteur, diriger le viseur blanc vers le lapin bleu.
-  La prise vaut 9 points, puis un point de moins par demi-seconde, minimum 1.
-  Seul le lapin attrapé se déplace et le bonus repart à 9.
-- À 2:00, 1:20 et 0:40, le décor change et un lapin supplémentaire apparaît.
-- À 0:00, JBAM s’anime pendant 15 secondes. Le refrain continue sur les scores.
-- Rejouer pour vérifier que le meilleur score reste en mémoire tant que
-  la console est alimentée.
+The countdown starts at **2:40** with one rabbit. Each catch starts at 9 points and loses one point every half-second, down to a minimum of 1. Only the rabbit you catch moves to a new spot, and the next catch resets to 9 points.
 
-## Compilation et tests
+At **2:00**, **1:20** and **0:40**, the tunnel changes and another rabbit appears. At **0:00**, JBAM takes over for 15 seconds. The music continues on the results screen. The console keeps your high score between rounds until you turn it off.
 
-Python 3, DASM et Make suffisent pour produire les ROMs.
+## Building and testing
+
+Building the ROMs requires Python 3, DASM and Make. The `release` target also requires `zip`.
 
 ```sh
-make -j3 release        # trois fichiers .bin et Le-Terrier-ROMs.zip
-make play TV=SECAM      # Stella, également PAL ou NTSC
-make check              # deux parties par standard, Stella libretro sur Mac ARM
-make capture TV=PAL     # extraits vidéo et captures, avec FFmpeg
-make record TV=PAL      # enregistrement interactif avec uv et pygame
-make web                # page autonome, avec npm et Node.js
+make -j3 release        # Build three .bin files and Le-Terrier-ROMs.zip
+make play TV=SECAM      # Launch Stella; PAL and NTSC are also available
+make check              # Run two rounds per standard in Stella libretro on Apple silicon
+make capture TV=PAL     # Save video highlights and screenshots with FFmpeg
+make record TV=PAL      # Record a live session with uv and pygame
+make web                # Build the standalone HTML page with npm and Node.js
 ```
 
-`refrain.py` génère les notes par pas de 20 ms. Les six banques actives
-contiennent les quatre décors, l’entrée et la finale. Les deux dernières
-banques de la cartouche F4 reprennent la finale.
+`refrain.py` generates the melody in 20 ms steps. The six active cartridge banks hold the four tunnels, the entrance and the finale. The last two F4 banks mirror the finale.
 
-## Licence
+## License
 
-Le code original de **Le Terrier** est publié sous [The Unlicense](LICENSE).
-Vous pouvez l’utiliser, le modifier et le redistribuer, y compris à des fins commerciales.
-Les composants tiers, notamment l’émulateur 6502.ts intégré à la page HTML, conservent leurs licences respectives.
+The original **Le Terrier** code is released under [The Unlicense](LICENSE).
+You can use, modify and redistribute it, including for commercial purposes.
+Third-party components, including the 6502.ts emulator embedded in the HTML page, retain their own licenses.
